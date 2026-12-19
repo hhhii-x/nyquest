@@ -816,6 +816,7 @@ window.E = (function () {
     cam.position.set(cb.T.x + d * Math.cos(el) * Math.sin(az), cb.T.y + d * Math.sin(el), cb.T.z + d * Math.cos(el) * Math.cos(az));
     cam.lookAt(cb.T);
     cam.far = Math.max(1200, d * 4);
+    cam.near = clamp(d * 0.02, 0.5, 20); // 遠景提高近平面，避免深度精度不足造成表面閃爍
     cam.updateProjectionMatrix();
     // 影子跟著鏡頭
     const sh = clamp(cb.d * 0.9, 50, 140);
