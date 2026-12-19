@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九齊科技企業訪談分析</title>
+<meta name="claude:search" content="以連續 3D 鏡頭呈現的企業訪談分析簡報，鏡頭沿著一塊電路板上的訊號線，從一個場景飛到下一個場景。內容包含公司沿革、半導體產業鏈、營收回升、產品結構、代理商通路網絡、人力資源、競爭優勢、五力分析、價格戰、AI 產能排擠、未來布局、改善方案與結論。用方向鍵、空白鍵或點擊畫面前進，也可以切換成自動播放，像一支宣傳片。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 場景"></canvas>
+<div id="scrimL" class="scrim"></div>
+<div id="scrimN" class="scrim"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<main id="panels">
+
+<section class="pn cover" id="p-cover">
+  <p class="k">企業概論期末報告｜第二組</p>
+  <h1>九齊科技<br>企業訪談分析</h1>
+  <p class="lead">一家 143 人的 IC 設計公司，如何靠不到 10 家代理商，把晶片送進數百家工廠</p>
+  <dl class="meta">
+    <dt>受訪者</dt><dd>九齊科技董事長兼總經理　陳建隆</dd>
+    <dt>訪談日期</dt><dd>2026 年 10 月 7 日</dd>
+    <dt>報告成員</dt><dd><span class="nm">施沛辰</span> <span class="nm">龔芷暄</span> <span class="nm">林珍竹</span> <span class="nm">葉蕙萱</span> <span class="nm">詹士緯</span> <span class="nm">胡明絃</span></dd>
+  </dl>
+</section>
+
+<section class="pn" id="p-profile">
+  <p class="k">一、前言｜廠商簡介</p>
+  <h2>從語音晶片起家的<br>無晶圓廠 IC 設計公司</h2>
+  <dl class="facts">
+    <dt>成立</dt><dd>2006 年 10 月・新竹</dd>
+    <dt>股票代號</dt><dd>6494（2016 年 5 月上櫃）</dd>
+    <dt>董事長兼總經理</dt><dd>陳建隆</dd>
+    <dt>實收資本額</dt><dd>新台幣 3.16 億元</dd>
+    <dt>員工</dt><dd>143 人</dd>
+    <dt>產品</dt><dd>語音 IC 起家，延伸至 8 位元與 32 位元 MCU</dd>
+  </dl>
+  <p class="src">資料來源：九齊科技（2026a，2026b）；九齊科技 114 年度年報</p>
+</section>
+
+<section class="pn" id="p-motive">
+  <p class="k">一、前言｜選題動機</p>
+  <h2>IC 設計公司如何在景氣劇烈波動中維持競爭優勢？</h2>
+  <p class="soft">2026 年台灣 IC 設計業總產值預估突破新台幣 1.9 兆元</p>
+  <div class="it" data-b="1"><b>B2B 組織市場與通路設計</b>只有 18 名業務，透過不到 10 家代理商服務數百家下游工廠</div>
+  <div class="it" data-b="2"><b>價格戰與定價策略</b>2025 年受中國低價競爭衝擊而虧損，2026 年前三季轉虧為盈</div>
+  <div class="it" data-b="3"><b>核心業務轉型與產品生命週期</b>營收重心由傳統語音 IC 轉向消費性 MCU</div>
+</section>
+
+<section class="pn" id="p-chain">
+  <p class="k">二、產業概況與趨勢｜產業鏈</p>
+  <h2>九齊位在半導體產業鏈的最上游</h2>
+  <p>台積電開創純晶圓代工後，IC 設計公司不必自建晶圓廠，無晶圓廠（Fabless）模式因而興起。</p>
+  <div class="ox">
+    <div class="it" data-o="1"><b>上游｜IP 與 IC 設計</b>依規格進行邏輯與電路設計，輕資產、資本支出低。九齊專注 MCU 與語音控制晶片設計。</div>
+    <div class="it" data-o="2"><b>中游｜晶圓製造</b>把電路製作在晶圓上，需要大量設備投資。九齊的晶圓由新唐科技等國內外代工廠生產。</div>
+    <div class="it" data-o="3"><b>下游｜封裝測試與通路</b>切割、封裝、測試後，由通路商把成品晶片賣給電子製造商。九齊透過代理商銷往數百家工廠。</div>
+  </div>
+  <p class="src">資料來源：王薪棉（2023）；顏永祥（2015）；櫃買中心（2026）；九齊科技 114 年度年報</p>
+</section>
+
+<section class="pn" id="p-tech">
+  <p class="k">二、產業概況與趨勢｜技術演進</p>
+  <h2>技術發展雙軌並行</h2>
+  <p>一軌追求極致算力的先進製程；另一軌撐起日常電子產品，是採 28 奈米以上成熟製程的 MCU 與周邊控制晶片，九齊屬於後者。</p>
+  <div class="it" data-b="1"><b>架構逐步升級</b>從 4 位元、基礎 8 位元，走向 8 位元進階（SoC）與 32 位元。競爭關鍵不在製程微縮，而在抗干擾、電源管理效率與系統成本。</div>
+  <div class="it" data-b="2"><b>從賣硬體到賣方案</b>公板參考設計加上編譯器、模擬器、演算法庫，降低客戶開發門檻、縮短上市時間。</div>
+</section>
+
+<section class="pn" id="p-env">
+  <p class="k">二、產業概況與趨勢｜外部環境</p>
+  <h2>五個外部構面同時變動</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>政治、社會、科技、經濟、競爭</b>都是九齊無法控制的外部變數，近年在政經局勢、產能與終端需求上同時出現結構性變化。</div>
+    <div class="it" data-o="1"><b>政治與國際貿易</b>美中競爭使供應鏈分成「美系」與「非美系」兩套體系：較高階的產品移往台灣、泰國，中低階消費性電子仍留在中國。</div>
+    <div class="it" data-o="2"><b>社會文化</b>少子化加上娛樂轉向手機平板，傳統發聲玩具十年持平甚至衰退；高齡化與居家健康意識帶動智能家電、健康量測需求。</div>
+    <div class="it" data-o="3"><b>科技與製造</b>AI 伺服器吸走晶圓代工與封測產能；中國廠商以 12 吋成熟製程大量生產，壓低單位成本。</div>
+    <div class="it" data-o="4"><b>總體經濟</b>2024–2025 年庫存調整與殺價低潮；2026 年補庫存加上產能排擠，形成「競價型缺貨」。</div>
+    <div class="it" data-o="5"><b>產業競爭</b>陸系業者成本低約 20%–30%；國內對手有凌通、松翰、盛群、應廣、佑華。2026 年中起，意法半導體、新唐等 MCU 大廠相繼調漲報價。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-fin">
+  <p class="k">三、營運現況與核心優勢｜營運表現</p>
+  <h2>走出 2025 年虧損，2026 年營運明顯回升</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>2025 年</b>受中國大陸產業扶植政策與低價競爭衝擊，全年營運虧損。</div>
+    <div class="it" data-o="1"><span class="num">8.27<span class="unit">億元</span></span><b>2026 上半年營收・年增 44%</b>毛利率回升至 29%，每股盈餘 1.98 元，轉虧為盈。</div>
+    <div class="it" data-o="2"><span class="num">4.08<span class="unit">億元</span></span><b>2026 第三季單季營收</b>毛利率 35.5%，單季每股盈餘 1.31 元，延續復甦動能。</div>
+    <div class="it" data-o="3"><span class="num">−13.7<span class="unit">%</span></span><b>2026 年 10 月營收年減</b>單月營收 9,435 萬元，是該年度第一個年減的月份。</div>
+  </div>
+  <p class="src">圖中曲線高低僅示意方向，玻璃面代表損益兩平</p>
+</section>
+
+<section class="pn" id="p-mix">
+  <p class="k">三、營運現況｜產品結構</p>
+  <h2>營收重心從語音 IC 轉向 MCU</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>2022 年</b>語音 IC 占營收 53%，MCU 占 45%。</div>
+    <div class="it" data-o="1"><b>2026 上半年</b>MCU 比重升到 68%，語音 IC 收斂到 31%，擺脫對單一產品線的依賴。</div>
+    <div class="it" data-o="2"><span class="num">0.25<span class="unit">元</span></span><b>薄利多銷</b>最便宜的封裝成品單價約新台幣兩毛五。</div>
+    <div class="it" data-o="3"><span class="num">30<span class="unit">餘億顆</span></span><b>年出貨量</b>以龐大出貨量換取規模經濟。</div>
+    <div class="it" data-o="4"><b>MCU 應用</b>手持電風扇、筋膜槍、刮鬍刀、化妝鏡等插電或電池供電的小家電。<br><br><b>語音 IC 應用</b>玩具，以及智慧藥盒、家電語音提示、電動車提示音等利基應用。</div>
+  </div>
+  <p class="src">產品比重依九齊法說會簡報（2024.08；2026.08）；年報採另一分類口徑。出貨量圖中每一顆約代表 25 萬顆以上</p>
+</section>
+
+<section class="pn" id="p-fab">
+  <p class="k">三、營運現況｜生產製造</p>
+  <h2>成熟製程委外生產，兩種記憶體彈性調度</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>晶圓供應商（114 年度進貨淨額）</b>最大供應商「甲公司」占 50.69%，新唐科技占 10.01%。董事長表示，主力產品在日本的 8 吋晶圓廠生產。<br>製程涵蓋 8 吋與 12 吋晶圓的成熟製程，內建記憶體有 Mask ROM、OTP、MTP 與 eFlash 四類。</div>
+    <div class="it" data-o="1"><b>腳位相容、可互相替換的兩種晶片</b>Mask ROM：單價低、生產週期約 1 個月，接需求量大且規格穩定的訂單。<br>OTP／MTP：預留空片庫存，1 週內交貨並代客燒錄，接急單與新品試產。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-net">
+  <p class="k">三、營運現況｜商業模式與通路</p>
+  <h2>100% 專業代理商制度</h2>
+  <p>直接客戶全數是代理商。公司一百餘人、第一線對接不到十人，靠分工才能覆蓋數百家工廠——「該給人家賺的就給人家賺」。</p>
+  <div class="ox">
+    <div class="it" data-o="1"><b>由上而下擴散</b>不到 10 家代理商，各自延伸 2–3 家經銷商；方案商替工廠寫程式、設計電路，最後導入數百家終端工廠。</div>
+    <div class="it" data-o="2"><b>由下而上過濾</b>市場問題逐層反映，下層解決不了，才回報到九齊總部。</div>
+    <div class="it" data-o="3"><b>集中而有制衡</b>前四大代理商合計約 62% 營收，刻意維持多家並存形成良性競爭。深圳子公司「九齊微電子」逾 20 人，以當地人才提供在地技術支援。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-people">
+  <p class="k">三、營運現況｜人力資源與企業文化</p>
+  <h2>組織精簡、研發密集、團隊穩定</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><span class="num">143<span class="unit">人</span></span><b>全公司員工</b></div>
+    <div class="it" data-o="1"><span class="num">101<span class="unit">人</span></span><b>研發人員約占七成</b>另有業務 18 人、管理 24 人。</div>
+    <div class="it" data-o="2"><span class="num">17.43<span class="unit">%</span></span><b>114 年度研發費用占營收</b>投入 2.07 億元；研發費用長期維持在營收的 16%–20%。</div>
+    <div class="it" data-o="3"><b>團隊高度穩定</b>平均年齡 42.9 歲、平均年資 10.2 年，約四成具碩士學位。</div>
+    <div class="it" data-o="4"><b>「一週工作 40 小時，等於修 40 個學分」</b>學歷只是門票，能力要在實務中累積。<br><br><b>量力而為</b>面對 AI 浪潮，以投資專業團隊切入，不勉強內部人員轉型。<br><br><b>利潤共享</b>保證年薪 14 個月、獲利分紅、員工持股會、優於勞基法的休假。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-moat">
+  <p class="k">三、營運現況｜核心競爭優勢</p>
+  <h2>從顧客認知價值出發的三道護城河</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>硬體規格高度標準化</b>單靠低價容易陷入毛利萎縮；九齊靠軟硬體整合與服務設計，為客戶創造晶片單價以外的價值。</div>
+    <div class="it" data-o="1"><b>開發工具</b>自研 Q-MIDI、Q-Sound、MP3-Like 音源編輯軟體與跨世代燒錄器；LED 閃爍規律用畫的就能生成程式，也曾為美泰兒（Mattel）打造嘴型同步工具。</div>
+    <div class="it" data-o="2"><b>隱性成本</b>高整合度免外掛零件；OTP 空片一週交貨並代客燒錄；馬達驅動、功率放大、觸控、LED／LCD 驅動一次購足。</div>
+    <div class="it" data-o="3"><b>轉換成本</b>各家晶片都有自己的「眉角」，中大型企業的專職採購不輕易更換；代理商端「產品有競爭力、讓代理商有錢賺」，形成利益共同體。</div>
+    <div class="it" data-o="4"><b>但護城河集中在語音 IC</b>占營收近七成的 MCU，各家開發環境與規格差異有限，客戶需要特殊工具的場景較少。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-forces">
+  <p class="k">四、核心營運挑戰與風險｜產業五力</p>
+  <h2>上游供應與兩岸同業的雙重擠壓</h2>
+  <dl class="forces">
+    <dt>現有同業競爭<em>高</em></dt><dd>技術門檻較低、競爭者眾；凌通、松翰、盛群、應廣、佑華等</dd>
+    <dt>潛在進入者<em>高</em></dt><dd>中國 IC 設計公司在補貼下湧現，導入 12 吋量產</dd>
+    <dt>供應商議價能力<em>高</em></dt><dd>2026 年產能吃緊，晶圓與封裝大幅漲價並優先給高毛利客戶</dd>
+    <dt>買方議價能力<em>中高</em></dt><dd>小型工廠對價格極度敏感；前四大代理商約占 62%</dd>
+    <dt>替代品威脅<em>中</em></dt><dd>32 位元 MCU 取代簡單控制晶片；手機平板取代學習機與遊戲機</dd>
+  </dl>
+  <p class="src">表2　九齊科技產業五力分析（箭頭粗細代表競爭強度）</p>
+</section>
+
+<section class="pn" id="p-price">
+  <p class="k">四、挑戰與風險｜中國同業低價搶市</p>
+  <h2>保市佔，還是保毛利？</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>九齊過去的定價</b>陸系同業以 12 吋成熟製程量產，成本低約 20%–30%，推出腳位與規格相近的產品。九齊過去售價可比一般同業高約一成。</div>
+    <div class="it" data-o="1"><b>價差一大，客戶就換</b>對手開出更低的價格，客戶冒險更換供應商——「一換覺得沒事，就繼續用下去」。</div>
+    <div class="it" data-o="2"><b>搶回來的代價更高</b>客戶被 90 元搶走後，九齊的報價必須低於 90 元才搶得回來，同樣的客戶要用更低的價格贏回。</div>
+    <div class="it" data-o="3"><b>最佳防禦：一開始就小幅降價</b>先降到 95 或 92，讓價差不足以抵銷客戶換供應商的風險。九齊選擇守住客戶群，寧可承受毛利重挫與 2025 年虧損。</div>
+  </div>
+  <p class="src">以報告中的假設價格示意：九齊 100 元、競爭者 90 元</p>
+</section>
+
+<section class="pn" id="p-squeeze">
+  <p class="k">四、挑戰與風險｜供給面推動的回升</p>
+  <h2>2026 年的回升，來自產能排擠而不是需求</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>產能層層往下擠</b>AI 伺服器吸走 HBM 與先進封裝產能，晶圓廠優先供應獲利最高的 AI 產品，一般晶片被迫轉向次一級晶圓廠，消費性 MCU 只分到剩餘產能。</div>
+    <div class="it" data-o="1"><b>成本同步墊高</b>AI 電力建設帶動銅價兩個月大漲約五成；導線架以銅為主，封測廠報價隨之在一兩個月內漲逾五成；晶圓代工價格同步上漲。</div>
+    <div class="it" data-o="2"><b>缺貨帶來漲價紅利</b>代理商要求更多晶圓排隊生產，九齊順勢調漲售價，前三季營收與毛利遠優於原先「損益兩平邊緣」的預期。</div>
+    <div class="it" data-o="3"><b>「要進入秋天了」</b>10 月封測產能鬆動、囤貨陸續釋出，單月營收年減 13.7%。終端消費需求並沒有真正復甦。</div>
+  </div>
+  <p class="src">資料來源：陳建隆董事長訪談（2026 年 10 月 7 日）；九齊科技月營收公告</p>
+</section>
+
+<section class="pn" id="p-region">
+  <p class="k">四、挑戰與風險｜區域集中</p>
+  <h2>逾 95% 的產品，最終銷往中國大陸</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>外銷亞洲比重 94%–96%</b>美中關稅、地緣政治與中國內需放緩，任何變動都會直接牽動營運。</div>
+    <div class="it" data-o="1"><b>市場多元化需要時間</b>九齊持續培訓東南亞、印度與日韓的工廠與方案商，但中國作為世界工廠的地位短期內難以取代。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-inner">
+  <p class="k">四、挑戰與風險｜內部營運</p>
+  <h2>四項內部營運挑戰</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>通路、產品、執行效率</b>除了外部風險，九齊在通路管理、產品轉型與研發執行上，也面臨四項關鍵挑戰。</div>
+    <div class="it" data-o="1"><b>資訊逐層失真</b>隔著多層代理與經銷，回報的價格未必反映真實供需。仰賴業務走訪的非正式觀察，使 2025 年未能及早掌握終端降價。</div>
+    <div class="it" data-o="2"><b>通路與市場集中</b>前四大代理商約占 62% 營收，終端又集中於中國；任一核心代理商抽單或轉向，都會造成顯著衝擊。</div>
+    <div class="it" data-o="3"><b>核心優勢難以複製</b>語音 IC 比重從 53% 降到 31%，MCU 升到 68%；但工具護城河主要在語音 IC，MCU 容易陷入同質化價格戰。</div>
+    <div class="it" data-o="4"><b>降本改版延誤</b>兩年前就規劃縮小晶片面積、降本約 15%，卻因技術瓶頸延誤近一年，新產品推出時已錯過防禦時機。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-global">
+  <p class="k">五、廠商未來市場佈局</p>
+  <h2>以「客戶分層」取代「地理分區」</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>全球標準化產品</b>法說會提到持續培訓東南亞、印度、日韓的工廠與方案商；但歐美日品牌的代工基地仍在中國，中國的製造與貿易網絡再把產品賣到全球。晶片是工業零組件，終端賣到哪一國，不影響工廠的採購標準。</div>
+    <div class="it" data-o="1"><b>國際 Tier 1 品牌代工廠</b>重視品質穩定、設有專職採購 → 以高可靠度與完整開發工具服務。<br><br><b>中國自有品牌與中小型工廠</b>以價格為先、看到新產品就快速跟進 → 以高性價比與短交期 OTP 晶片滿足。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-apps">
+  <p class="k">五、未來佈局｜新興應用</p>
+  <h2>從長尾試探，走向重點場景深耕</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>「只要需要聲音提示的地方，都是潛在市場」</b>語音 IC 延伸到智慧藥盒、充電器、電熱水壺、電動車提示音；MCU 布局照明安防、小家電、個人護理、玩具，並向馬達控制、無線遙控、鋰電池電源管理延伸。</div>
+    <div class="it" data-o="1"><b>本組建議：收斂資源</b>維持開放接單，同時主動鎖定「銀髮醫療照護」與「智能家電語音互動」，以開發工具與公板方案深度布局，由被動等待需求轉為主動定義應用標準。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-plan">
+  <p class="k">六、本組的創新設計與解決方案</p>
+  <div class="ox">
+    <div data-o="0">
+      <h2>方案一<br>專案報備與價格情報雙軌資料庫</h2>
+      <div class="it"><b>問題</b>代理商回報的價格未必真實，面對低價搶單時反應太慢。</div>
+      <div class="it"><b>作法</b>代理商以標準表單回報詢價、競品型號與報價，誠實報備者享專案價格保護與優先技術支援；業務走訪紀錄與代理商資料交叉核對；設定價格警戒線，自動預警。</div>
+      <div class="it"><b>效益</b>在對手尚未形成規模前就啟動防禦定價，以最小的毛利代價守住客戶。</div>
+    </div>
+    <div data-o="1">
+      <h2>方案二<br>MCU 模組化參數配置工具</h2>
+      <div class="it"><b>問題</b>MCU 占營收近七成卻同質性高，工具優勢只在語音 IC。</div>
+      <div class="it"><b>作法</b>針對電容觸控、馬達控制、鋰電池管理、LED 調光，開發圖形化參數配置工具與標準程式庫；勾選參數即生成程式，並整合進既有燒錄與開發平台。</div>
+      <div class="it"><b>效益</b>把語音 IC 已驗證的工具護城河延伸到 MCU，墊高客戶轉換成本。</div>
+    </div>
+    <div data-o="2">
+      <h2>方案三<br>銀髮照護與智能家電語音公板方案</h2>
+      <div class="it"><b>問題</b>新應用「不設方向」，資源難以集中形成規模。</div>
+      <div class="it"><b>作法</b>原廠整合語音 IC、預錄醫療與家電多國語音庫，設計低功耗、抗干擾的公板；交由方案商做成標準模組，再經代理商推廣。</div>
+      <div class="it"><b>效益</b>語音 IC 從「低單價玩具零件」升級為「智慧生活語音互動方案」。</div>
+    </div>
+  </div>
+</section>
+
+<section class="pn" id="p-value">
+  <p class="k">六、創新解決方案｜三方價值共創</p>
+  <h2>讓生態系的每一方都有實質收穫</h2>
+  <div class="ox">
+    <div class="it" data-o="0"><b>九齊原廠—代理商與方案商—終端工廠</b>三項方案都建立在關係行銷與利益共享之上，把單純的晶片買賣，變成長期策略夥伴關係。</div>
+    <div class="it" data-o="1"><b>九齊科技</b>更早偵測競品價格威脅、為 MCU 建立技術差異化、為語音 IC 開拓高毛利且週期長的新市場。</div>
+    <div class="it" data-o="2"><b>代理商與方案商</b>獲得專案保護與穩定利潤；工程師開案更快、能承接更多專案；有高附加價值方案可推廣。</div>
+    <div class="it" data-o="3"><b>終端製造工廠</b>縮短新產品研發週期；降低工程人力與試錯成本；快速推出具語音互動與智慧控制的新產品。</div>
+  </div>
+</section>
+
+<section class="pn" id="p-concl">
+  <p class="k">七、結論與未來建議｜研究結論</p>
+  <h2>四個發現</h2>
+  <div class="it sm" data-b="0"><b>精簡團隊撬動通路槓桿</b>約 140 人、不到十家代理商，服務數百家工廠、年出貨逾三十億顆；代價是與終端隔了數層，資訊容易失真。</div>
+  <div class="it sm" data-b="1"><b>買方規模決定忠誠度</b>大廠專職採購規避風險、不輕易更換；中小工廠對價格敏感，小幅價差就可能換。</div>
+  <div class="it sm" data-b="2"><b>轉型的關鍵課題</b>工具護城河在語音 IC，營收重心卻已轉向同質化較高的 MCU。</div>
+  <div class="it sm" data-b="3"><b>回升仍不穩定</b>2025 年虧損源自陸廠低價搶市；2026 年轉盈來自 AI 排擠產能的缺貨漲價紅利，終端需求並未真正回溫。</div>
+</section>
+
+<section class="pn" id="p-advice">
+  <p class="k">七、結論與未來建議｜經營建議</p>
+  <h2>把握 2026 年的獲利窗口期</h2>
+  <div class="it" data-b="0"><b>鎖定產能與價格</b>趁產能鬆動，與晶圓代工及封測夥伴洽談中長期產能保障與階梯式價格協議，降低銅價與晶圓報價波動對毛利的衝擊。</div>
+  <div class="it" data-b="1"><b>加快降本改版</b>記取改版延誤近一年的經驗，強化研發時程控管，持續縮小晶片面積、優化成熟製程設計，保有主動防禦定價的成本底氣。</div>
+</section>
+
+<section class="pn" id="p-reflect">
+  <p class="k">七、結論與未來建議｜訪談反思</p>
+  <h2>這次訪談教會我們的事</h2>
+  <ul class="list">
+    <li>從財報的異常波動處切入提問，最能引出公開資料查不到的商業邏輯</li>
+    <li>提問要分清「個人職涯學習」與「公司組織決策」兩個層次</li>
+    <li>原訂 30 分鐘的訪談進行了約 70 分鐘，要預留時間並能即時整併問題</li>
+    <li>兩位記錄人的細節出現差異，靠錄音逐字核對才完整還原</li>
+    <li>官網「消費電子隱形冠軍」是多年前投資機構給的定位，企業研究不能只看官網</li>
+  </ul>
+</section>
+
+<section class="pn end" id="p-thanks">
+  <p class="k">企業概論期末報告｜第二組</p>
+  <h1>感謝聆聽</h1>
+  <p class="lead">特別感謝九齊科技董事長兼總經理<br>陳建隆先生撥冗受訪</p>
+  <p class="team"><span class="nm">施沛辰</span> <span class="nm">龔芷暄</span> <span class="nm">林珍竹</span> <span class="nm">葉蕙萱</span> <span class="nm">詹士緯</span> <span class="nm">胡明絃</span></p>
+</section>
+
+</main>
+
+<div id="hud">
+  <div id="prog" role="navigation" aria-label="場景進度"></div>
+  <div id="bar">
+    <span id="chap"></span>
+    <span id="cnt"></span>
+    <span class="sp"></span>
+    <button id="bPrev" type="button" aria-label="上一步">上一步</button>
+    <button id="bPlay" type="button">自動播放</button>
+    <button id="bNext" type="button" aria-label="下一步">下一步</button>
+    <button id="bFs" type="button">全螢幕</button>
+  </div>
+</div>
+<p id="hint">按 → 或空白鍵前進，← 返回｜P 自動播放｜F 全螢幕</p>
+
+<div id="start">
+  <p class="k">企業概論期末報告｜第二組</p>
+  <p class="t">九齊科技 企業訪談分析</p>
+  <p id="load">正在載入 3D 場景…</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
